@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YKS Çalışma Programım | Asistan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* Embedded CSS for specific Study App details that don't need to be in main CSS yet */
+        .study-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .sidebar-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .todo-input {
+            width: 100%;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+
+        .todo-list {
+            list-style: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .todo-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: move;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .todo-item:active {
+            cursor: grabbing;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .schedule-table th,
+        .schedule-table td {
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            text-align: center;
+            vertical-align: top;
+        }
+
+        .schedule-table th {
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--primary-color);
+        }
+
+        .day-column {
+            min-height: 150px;
+        }
+
+        .drop-zone {
+            min-height: 100px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .task-card {
+            background: var(--primary-color);
+            color: var(--bg-color);
+            padding: 8px;
+            border-radius: 6px;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .delete-task {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: none;
+            border: none;
+            color: var(--bg-color);
+            cursor: pointer;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        .delete-task:hover {
+            opacity: 1;
+        }
+
+        .timer-display {
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            font-family: 'Fira Code', monospace;
+            margin: 20px 0;
+            color: var(--secondary-color);
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .study-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .schedule-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body data-theme="neon">
+
+    <!-- Simple Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">&lt;Dev/&gt;</a>
+            <div class="nav-links">
+                <a href="index.html">Portfolyoya Dön</a>
+                <span class="active">YKS Asistanı</span>
+            </div>
+            <div class="nav-actions">
+                <button id="theme-toggle-btn" class="icon-btn" title="Temayı Değiştir">
+                    <i class="ph ph-paint-brush-broad"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Theme Modal included for consistency -->
+    <div id="theme-modal" class="theme-modal">
+        <div class="theme-content">
+            <div class="theme-header">
+                <h3>Tema Seç</h3>
+                <button id="close-theme-btn"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="theme-grid">
+                <button class="theme-option" data-set-theme="neon"><span class="color-preview neon"></span>Neon</button>
+                <button class="theme-option" data-set-theme="minimal"><span
+                        class="color-preview minimal"></span>Minimal</button>
+                <button class="theme-option" data-set-theme="nature"><span
+                        class="color-preview nature"></span>Nature</button>
+                <button class="theme-option" data-set-theme="ocean"><span
+                        class="color-preview ocean"></span>Ocean</button>
+                <button class="theme-option" data-set-theme="cyberpunk"><span
+                        class="color-preview cyberpunk"></span>Cyber</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container section">
+        <header style="text-align: center; margin-bottom: 30px;">
+            <h1 class="section-title">Haftalık Çalışma Programım</h1>
+            <p style="color: var(--text-muted);">Hedeflerine ulaşmak için planlı çalış!</p>
+        </header>
+
+        <div class="study-grid">
+            <!-- Sidebar: Tools -->
+            <aside>
+                <!-- Timer -->
+                <div class="sidebar-card">
+                    <h3><i class="ph ph-timer"></i> Pomodoro</h3>
+                    <div class="timer-display" id="timer">25:00</div>
+                    <div class="timer-controls">
+                        <button class="btn btn-primary" id="start-timer"><i class="ph ph-play"></i></button>
+                        <button class="btn btn-outline" id="reset-timer"><i
+                                class="ph ph-arrow-counter-clockwise"></i></button>
+                    </div>
+                </div>
+
+                <!-- Add Subject -->
+                <div class="sidebar-card">
+                    <h3><i class="ph ph-book-bookmark"></i> Ders Ekle</h3>
+                    <p style="font-size: 0.8rem; margin-bottom: 10px; color: var(--text-muted);">Listeye ekle, sonra
+                        takvime sürükle.</p>
+                    <div style="display: flex; gap: 5px;">
+                        <input type="text" id="new-task-input" class="todo-input" placeholder="Örn: Matematik - Türev">
+                        <button id="add-task-btn" class="btn btn-primary" style="padding: 10px;"><i
+                                class="ph ph-plus"></i></button>
+                    </div>
+                    <ul id="draggable-list" class="todo-list">
+                        <!-- Items will be added here -->
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Schedule Area -->
+            <main>
+                <div class="sidebar-card">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Pazartesi</th>
+                                <th>Salı</th>
+                                <th>Çarşamba</th>
+                                <th>Perşembe</th>
+                                <th>Cuma</th>
+                                <th>Hafta Sonu</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="day-column" data-day="monday"></td>
+                                <td class="day-column" data-day="tuesday"></td>
+                                <td class="day-column" data-day="wednesday"></td>
+                                <td class="day-column" data-day="thursday"></td>
+                                <td class="day-column" data-day="friday"></td>
+                                <td class="day-column" data-day="weekend"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/study.js"></script>
+</body>
+
+</html>
