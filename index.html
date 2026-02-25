@@ -1,181 +1,50 @@
 <!DOCTYPE html>
 <html lang="tr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolyo | Web Geliştirici</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Main CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
-    <!-- Icons (Phosphor Icons) -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <title>Ayşenaz Aydemir | Developer Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
 </head>
+<body>
 
-<body data-theme="neon">
+    <div class="glass-container">
+        <header>
+            <div class="profile-wrapper">
+                <img src="profil.png" alt="Ayşenaz Aydemir" class="profile-img">
+                <div class="online-status"></div>
+            </div>
+            <h1>Ayşenaz Aydemir</h1>
+            <div class="badge">Bilişim Teknolojileri Öğrencisi</div>
+        </header>
 
-    <!-- Navbar -->
-    <nav class="navbar">
-        <div class="container nav-container">
-            <a href="#" class="logo">&lt;Dev/&gt;</a>
-            <div class="nav-links">
-                <a href="#hero" class="active">Ana Sayfa</a>
-                <a href="#about">Hakkımda</a>
-                <a href="#projects">Projeler</a>
-                <a href="study.html" style="color: var(--accent-color); font-weight: bold;">YKS Asistanı 🚀</a>
-                <a href="#contact">İletişim</a>
-            </div>
-            <div class="nav-actions">
-                <button id="theme-toggle-btn" class="icon-btn" title="Temayı Değiştir">
-                    <i class="ph ph-paint-brush-broad"></i>
-                </button>
-                <button id="mobile-menu-btn" class="icon-btn mobile-only">
-                    <i class="ph ph-list"></i>
-                </button>
-            </div>
-        </div>
-    </nav>
+        <main>
+            <section class="card">
+                <h3><span class="icon">🚀</span> Hakkımda</h3>
+                <p>Nene Hatun Okulu 11. sınıf öğrencisiyim. Teknolojiye aşık, kodlarla dünyayı değiştirmeye aday bir bilişimciyim. Telefonlar ve dijital dünya benim oyun alanım!</p>
+            </section>
 
-    <!-- Theme Settings Modal -->
-    <div id="theme-modal" class="theme-modal">
-        <div class="theme-content">
-            <div class="theme-header">
-                <h3>Tema Seç</h3>
-                <button id="close-theme-btn"><i class="ph ph-x"></i></button>
+            <section class="card">
+                <h3><span class="icon">⚡</span> Uzmanlık & Hobiler</h3>
+                <div class="skills">
+                    <span class="skill-tag">Mobil Oyunlar</span>
+                    <span class="skill-tag">Sosyal Medya</span>
+                    <span class="skill-tag">İletişim</span>
+                    <span class="skill-tag">Web Tasarım</span>
+                </div>
+            </section>
+
+            <div class="action-buttons">
+                <a href="#" class="btn primary">Bana Ulaş</a>
+                <a href="#" class="btn secondary">Projelerim</a>
             </div>
-            <div class="theme-grid">
-                <button class="theme-option" data-set-theme="neon">
-                    <span class="color-preview neon"></span>
-                    <span>Neon Night</span>
-                </button>
-                <button class="theme-option" data-set-theme="minimal">
-                    <span class="color-preview minimal"></span>
-                    <span>Minimal White</span>
-                </button>
-                <button class="theme-option" data-set-theme="nature">
-                    <span class="color-preview nature"></span>
-                    <span>Nature Green</span>
-                </button>
-                <button class="theme-option" data-set-theme="ocean">
-                    <span class="color-preview ocean"></span>
-                    <span>Ocean Blue</span>
-                </button>
-                <button class="theme-option" data-set-theme="cyberpunk">
-                    <span class="color-preview cyberpunk"></span>
-                    <span>Cyberpunk</span>
-                </button>
-            </div>
-            <div class="custom-color-section">
-                <h4>Vurgu Rengi</h4>
-                <input type="color" id="accent-color-picker" value="#00f3ff">
-            </div>
-        </div>
+        </main>
+
+        <footer>
+            <p>Built with ❤️ by Ayşenaz | 2024</p>
+        </footer>
     </div>
 
-    <!-- Hero Section -->
-    <section id="hero" class="hero">
-        <div class="container hero-container">
-            <div class="hero-content">
-                <span class="greeting">Merhaba, ben</span>
-                <h1 class="hero-title">Web Geliştirici &<br>Tasarımcı</h1>
-                <p class="hero-desc">
-                    Modern, kullanıcı dostu ve estetik web arayüzleri geliştiriyorum.
-                    Korkuteli Nene Hatun MTAL öğrencisiyim.
-                </p>
-                <div class="hero-btns">
-                    <a href="#projects" class="btn btn-primary">Projelerimi Gör</a>
-                    <a href="#contact" class="btn btn-outline">İletişime Geç</a>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="code-card">
-                    <div class="card-header">
-                        <span class="dot red"></span>
-                        <span class="dot yellow"></span>
-                        <span class="dot green"></span>
-                    </div>
-                    <div class="card-body">
-                        <pre><code>
-<span class="keyword">const</span> <span class="variable">developer</span> = {
-  <span class="property">name</span>: <span class="string">"Öğrenci"</span>,
-  <span class="property">role</span>: <span class="string">"Frontend Dev"</span>,
-  <span class="property">skills</span>: [
-    <span class="string">"HTML"</span>, <span class="string">"CSS"</span>, <span class="string">"JS"</span>
-  ]
-};
-                        </code></pre>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="section">
-        <div class="container">
-            <h2 class="section-title">Hakkımda</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>
-                        Web geliştirme dünyasına lise eğitimimle başladım. HTML, CSS ve JavaScript teknolojilerini
-                        kullanarak
-                        modern web sayfaları tasarlamayı seviyorum. Okul projelerimin yanı sıra kendimi geliştirmek için
-                        çeşitli arayüz denemeleri yapıyorum.
-                    </p>
-                    <div class="stats-grid">
-                        <div class="stat-item">
-                            <span class="stat-number">10+</span>
-                            <span class="stat-label">Proje</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">2+</span>
-                            <span class="stat-label">Yıl Deneyim</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="section">
-        <div class="container">
-            <h2 class="section-title">Projelerim</h2>
-            <div class="projects-grid" id="projects-container">
-                <!-- Projeler JS ile yüklenecek -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section">
-        <div class="container">
-            <h2 class="section-title">İletişim</h2>
-            <div class="contact-card">
-                <p>Bir projeniz mi var? Veya sadece merhaba demek mi istiyorsunuz?</p>
-                <a href="mailto:email@example.com" class="btn btn-primary">Bana E-posta Gönder</a>
-                <div class="social-links">
-                    <a href="#" class="social-icon"><i class="ph ph-github-logo"></i></a>
-                    <a href="#" class="social-icon"><i class="ph ph-linkedin-logo"></i></a>
-                    <a href="#" class="social-icon"><i class="ph ph-paper-plane-tilt"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 Tüm Hakları Saklıdır.</p>
-        </div>
-    </footer>
-
-    <!-- Scripts -->
-    <script src="assets/js/data.js" defer></script>
-    <script src="assets/js/main.js" defer></script>
 </body>
-
 </html>
